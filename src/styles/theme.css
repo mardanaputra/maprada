@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #FAF8F5;
+  --color-bg-card: #F5EFE6;
+  --color-bg-input: #EFE8DC;
+  --color-primary: #85664B;
+  --color-primary-dark: #6E5038;
+  --color-primary-light: #9C7A5B;
+  --color-text-dark: #3D2E24;
+  --color-text-muted: #524337;
+  --color-border: #E3D9CC;
+
+  --font-script: 'Alex Brush', 'Great Vibes', cursive;
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #E8E1D5;
+  color: #3D2E24;
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Constrained mobile view container for elegant presentation on both mobile and desktop */
+.invitation-wrapper {
+  min-height: 100vh;
+  background-color: #E6DFD2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.invitation-container {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background-color: #FAF8F5;
+  box-shadow: 0 0 50px rgba(78, 54, 34, 0.15);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Typography Utility Classes */
+.font-calligraphy,
+.font-script {
+  font-family: var(--font-script) !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+.font-serif-elegant,
+.font-serif {
+  font-family: var(--font-serif) !important;
+}
+
+.font-sans-clean,
+.font-sans {
+  font-family: var(--font-sans) !important;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9CEBF;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9C7A5B;
+}
