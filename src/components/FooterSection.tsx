@@ -1,24 +1,18 @@
 import React from 'react';
 import { invitationData } from '../data/invitationData';
+import { OrnamentDivider } from './OrnamentDivider';
 
-/**
- * ClosingSection Component:
- * - Expressive "Matur Suksma" script signature
- * - Social media links and footer credit
- */
-export const ClosingSection: React.FC = () => {
+export const FooterSection: React.FC = () => {
   const { closing } = invitationData;
 
   return (
-    <footer className="relative px-5 pt-4 pb-10 bg-[#FAF8F5] text-[#3D2E24] text-center">
+    <footer className="relative px-6 pt-4 pb-12 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10">
       <div className="max-w-md mx-auto flex flex-col items-center">
-        {/* Calligraphic "Matur Suksma" */}
-        <h3 className="font-calligraphy text-4xl sm:text-5xl text-[#85664B] my-3 leading-tight">
-          {closing.maturSuksma}
-        </h3>
+        {/* Botanical Divider */}
+        <OrnamentDivider className="mb-4 scale-75 opacity-70" />
 
         {/* Social Media Links */}
-        <div className="flex items-center justify-center gap-3 my-4">
+        <div className="flex items-center justify-center gap-3 mb-4">
           {/* Instagram */}
           <a
             href={closing.socialLinks.instagram}
@@ -82,7 +76,7 @@ export const ClosingSection: React.FC = () => {
           href={closing.creditsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block mt-2 text-[11px] font-serif-elegant text-[#85664B] border border-[#85664B]/40 rounded-full px-3.5 py-0.5 bg-[#FAF8F5] hover:bg-[#85664B] hover:text-white transition-colors"
+          className="inline-block mt-2.5 text-[11px] font-serif-elegant text-[#85664B] border border-[#85664B]/40 rounded-full px-4 py-1 bg-[#FAF8F5] hover:bg-[#85664B] hover:text-white transition-colors"
         >
           undangandigitalbali.com
         </a>

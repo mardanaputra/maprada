@@ -1,21 +1,28 @@
 import React, { useState } from 'react';
 import { CoverHero } from './components/CoverHero';
-import { EventIntroAndProfile } from './components/EventIntroAndProfile';
-import { EventDetailsSection } from './components/EventDetailsSection';
-import { PhotoGallerySection } from './components/PhotoGallerySection';
-import { RsvpAndGuestbookSection } from './components/RsvpAndGuestbookSection';
-import { CountdownSection } from './components/CountdownSection';
-import { ClosingSection } from './components/ClosingSection';
+import { BannerHeader } from './components/BannerHeader';
+import { Section1Greeting } from './components/Section1Greeting';
+import { Section2Profile } from './components/Section2Profile';
+import { Section3Sloka } from './components/Section3Sloka';
+import { Section4EventDetails } from './components/Section4EventDetails';
+import { Section5Gallery } from './components/Section5Gallery';
+import { Section6Rsvp } from './components/Section6Rsvp';
+import { Section7Guestbook } from './components/Section7Guestbook';
+import { Section8ClosingPrayer } from './components/Section8ClosingPrayer';
+import { Section9Countdown } from './components/Section9Countdown';
+import { FooterSection } from './components/FooterSection';
 import { MusicToggleButton } from './components/MusicToggleButton';
 import { audioController } from './utils/audioPlayer';
 import { invitationData } from './data/invitationData';
+import { useGuestbook } from './hooks/useGuestbook';
 
 export const App: React.FC = () => {
   const [isOpened, setIsOpened] = useState(false);
+  const { greetings, addGreeting } = useGuestbook();
 
   const handleOpenInvitation = () => {
     setIsOpened(true);
-    // Play soothing background audio
+    // Play soothing Balinese rindik background audio
     const audioSrc = invitationData.media?.audioUrl || invitationData.audio?.src;
     audioController.play(audioSrc);
 
@@ -29,28 +36,43 @@ export const App: React.FC = () => {
   return (
     <div className="invitation-wrapper">
       <main className="invitation-container">
-        {/* Fullscreen Cover Hero (Disappears/animates once opened) */}
+        {/* Fullscreen Cover Hero (Animates/disappears once opened) */}
         {!isOpened ? (
           <CoverHero onOpen={handleOpenInvitation} onOpenInvitation={handleOpenInvitation} isOpen={isOpened} />
         ) : (
           <div className="fade-in">
-            {/* 1. Main Photo Banner & Family Profile with Sacred Sloka */}
-            <EventIntroAndProfile />
+            {/* Top Photo Banner */}
+            <BannerHeader />
 
-            {/* 2. Event Details (Waktu & Tempat + Map Link) */}
-            <EventDetailsSection />
+            {/* Section 1: Om Swastiastu & Invitation Greeting */}
+            <Section1Greeting />
 
-            {/* 3. Interactive Photo Gallery */}
-            <PhotoGallerySection />
+            {/* Section 2: Baby Profile (I Putu Baskara Yudha Mahendra, Birth Date & Parents) */}
+            <Section2Profile />
 
-            {/* 4. RSVP & Guestbook "Ucapan Doa" Chat Bubbles */}
-            <RsvpAndGuestbookSection />
+            {/* Section 3: Sacred Sloka (Yajur Veda 19.9 & Translation) */}
+            <Section3Sloka />
 
-            {/* 5. Closing Prayer & Real-time Countdown Timer ("Menuju Acara") */}
-            <CountdownSection />
+            {/* Section 4: Waktu & Tempat, Date, Time, Venue & Map Button */}
+            <Section4EventDetails />
 
-            {/* 6. Closing Signature ("Matur Suksma" & Socials) */}
-            <ClosingSection />
+            {/* Section 5: Photo Gallery (Clean slider with photoshoot pictures) */}
+            <Section5Gallery />
+
+            {/* Section 6: RSVP Form (Mohon Doa Restu) */}
+            <Section6Rsvp onAddGreeting={addGreeting} />
+
+            {/* Section 7: Tampilan Doa (Ucapan Doa speech bubbles list) */}
+            <Section7Guestbook greetings={greetings} />
+
+            {/* Section 8: Closing Prayer, Appreciation & Big Family Signature */}
+            <Section8ClosingPrayer />
+
+            {/* Section 9: Menuju Acara, Real-time Countdown & Matur Suksma */}
+            <Section9Countdown />
+
+            {/* Footer: Social Icons & Credits */}
+            <FooterSection />
 
             {/* Floating Music Toggle Button */}
             <MusicToggleButton />

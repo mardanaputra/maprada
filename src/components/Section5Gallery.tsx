@@ -3,12 +3,7 @@ import { invitationData, GalleryItem } from '../data/invitationData';
 import { OrnamentDivider } from './OrnamentDivider';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
-/**
- * PhotoGallerySection Component:
- * Clean, modern, aesthetic gallery carousel showcasing the authentic Balinese photoshoot of Baskara.
- * Features natural aspect ratio, elegant rounded borders, minimalist controls, and lightbox zoom.
- */
-export const PhotoGallerySection: React.FC = () => {
+export const Section5Gallery: React.FC = () => {
   const gallery = invitationData.gallery;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -24,19 +19,22 @@ export const PhotoGallerySection: React.FC = () => {
   const activePhoto = gallery[currentIndex] || gallery[0];
 
   return (
-    <section className="relative px-5 pt-8 pb-14 sm:pb-16 bg-[#FAF8F5] text-center border-t border-[#85664B]/10">
+    <section
+      id="section-5"
+      className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-center border-t border-[#85664B]/10"
+    >
       <div className="max-w-md mx-auto flex flex-col items-center">
         {/* Title "Photo Gallery" */}
-        <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-0.5 leading-tight">
+        <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-1 leading-tight">
           Photo Gallery
         </h3>
 
         {/* Botanical divider */}
-        <OrnamentDivider className="mb-4 scale-90" />
+        <OrnamentDivider className="mb-5 scale-90" />
 
         {/* Clean Main Photo Card */}
         <div className="relative w-full rounded-2xl overflow-hidden shadow-md border border-[#85664B]/15 bg-[#F4EFEA] group">
-          {/* Main Photo with Natural 3:2 Aspect Ratio (Matches exact photo dimensions) */}
+          {/* Main Photo with Natural 3:2 Aspect Ratio */}
           <div
             className="relative w-full aspect-[3/2] cursor-pointer overflow-hidden flex items-center justify-center bg-[#ECE4D8]"
             onClick={() => setLightboxOpen(true)}
@@ -85,8 +83,8 @@ export const PhotoGallerySection: React.FC = () => {
           </button>
         </div>
 
-        {/* Clean Thumbnails Row with Generous Spacing */}
-        <div className="grid grid-cols-4 gap-2.5 sm:gap-3 w-full mt-5 sm:mt-6">
+        {/* Clean Thumbnails Row */}
+        <div className="grid grid-cols-4 gap-2.5 sm:gap-3 w-full mt-6">
           {gallery.map((photo: GalleryItem, idx: number) => (
             <button
               key={photo.id}
@@ -101,7 +99,7 @@ export const PhotoGallerySection: React.FC = () => {
             >
               <img
                 src={photo.src || photo.url}
-                alt=""
+                alt={photo.title}
                 className="w-full h-full object-cover"
               />
             </button>
@@ -109,33 +107,32 @@ export const PhotoGallerySection: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Fullscreen Modal */}
+      {/* Lightbox Modal */}
       {lightboxOpen && (
         <div
-          className="fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4 backdrop-blur-md animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-black/90 flex flex-col justify-center items-center p-4 backdrop-blur-sm animate-fade-in"
           onClick={() => setLightboxOpen(false)}
         >
           <button
             onClick={() => setLightboxOpen(false)}
-            type="button"
-            className="absolute top-5 right-5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors"
+            aria-label="Tutup"
+            className="absolute top-4 right-4 text-white/90 hover:text-white p-2 rounded-full bg-black/40 hover:bg-black/60 transition-colors z-10"
           >
-            <X size={22} />
+            <X size={24} />
           </button>
 
-          <img
-            src={activePhoto.src || activePhoto.url}
-            alt={activePhoto.title}
-            className="max-w-[94vw] max-h-[82vh] object-contain rounded-xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
-
-          <p
-            className="text-white/90 font-serif-elegant italic text-xs sm:text-sm mt-3.5 text-center max-w-md"
+          <div
+            className="relative max-w-lg w-full max-h-[85vh] flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
-            {activePhoto.title} &bull; {activePhoto.caption}
-          </p>
+            <img
+              src={activePhoto.src || activePhoto.url}
+              alt={activePhoto.title}
+              className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
+            />
+          </div>
         </div>
       )}
     </section>
