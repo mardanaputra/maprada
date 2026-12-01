@@ -40,18 +40,33 @@ class AudioController {
           this.audioEl = new Audio(url);
           this.audioEl.loop = true;
           this.audioEl.preload = 'auto';
-          this.audioEl.volume = 0.55;
+          this.audioEl.volume = 0.65;
+
+          // Fallback loop handler for mobile/WebKit browsers where loop attribute can occasionally pause
+          this.audioEl.addEventListener('ended', () => {
+            if (this.audioEl && this._isPlaying) {
+              this.audioEl.currentTime = 0;
+              this.audioEl.play().catch(() => {});
+            }
+          });
 
           this.audioEl.addEventListener('error', () => {
             console.warn('Audio URL playback error, switching to Balinese Rindik synthesizer fallback');
             this.stopAudioElement();
             this.startRindikSynth();
           });
+        } else {
+          // Ensure loop stays enabled and update source if URL changed
+          this.audioEl.loop = true;
+          if (!this.audioEl.src.endsWith(url)) {
+            this.audioEl.src = url;
+          }
         }
 
         const playPromise = this.audioEl.play();
         if (playPromise !== undefined) {
           await playPromise;
+          this.stopRindikSynth();
           this._isPlaying = true;
           this.notify();
           return true;

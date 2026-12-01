@@ -277,13 +277,13 @@ export const invitationData: InvitationData = {
     coverPhoto: '/images/baskara_portrait.jpg',
     introPhoto: '/images/baskara_full.jpg',
     gallery: galleryData,
-    audioUrl: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=gamelan-traditional-ambient-112194.mp3',
-    audioTitle: 'Gamelan Rindik Bali - Suasana Damai',
+    audioUrl: '/audio/palawara-backsound.mp3',
+    audioTitle: 'Palawara - Ceremoni Bali Lounge',
   },
 
   audio: {
-    src: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=gamelan-traditional-ambient-112194.mp3',
-    title: 'Alunan Rindik Tradisional Bali',
+    src: '/audio/palawara-backsound.mp3',
+    title: 'Palawara - Ceremoni Bali Lounge',
   },
 
   initialWishes: wishesData,
