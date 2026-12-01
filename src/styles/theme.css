@@ -53,6 +53,10 @@
   font-family: var(--font-sans) !important;
 }
 
+.font-balinese {
+  font-family: 'Noto Sans Balinese', sans-serif !important;
+}
+
 /* Animations */
 .fade-in {
   animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;

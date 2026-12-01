@@ -17,7 +17,13 @@ export const BannerHeader: React.FC = () => {
           Tigang Sasih
         </h2>
         <p className="font-serif-elegant text-xs sm:text-sm text-white/95 font-normal">
-          {invitationData.event.dateFormatted}
+          {invitationData.event.dateOnly}
+        </p>
+        <p
+          lang="ban"
+          className="font-balinese text-sm sm:text-base text-white/90 drop-shadow-sm mt-1.5 tracking-wide"
+        >
+          ᬢᬶᬕᬂᬲᬲᬶᬄᬩᬮᬶ
         </p>
       </div>
     </div>

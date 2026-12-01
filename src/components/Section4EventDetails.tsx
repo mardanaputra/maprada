@@ -19,7 +19,7 @@ export const Section4EventDetails: React.FC = () => {
           {invitationData.event.day}
         </p>
         <p className="font-serif-elegant text-sm sm:text-base text-[#3D2E24] font-normal mb-2">
-          {invitationData.event.dateFormatted}
+          {invitationData.event.dateOnly}
         </p>
 
         {/* Thin Divider Line */}
