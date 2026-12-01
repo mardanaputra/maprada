@@ -78,29 +78,6 @@ export const Section5Gallery: React.FC = () => {
             <ChevronRight size={16} />
           </button>
         </div>
-
-        {/* Clean Thumbnails Row */}
-        <div className="grid grid-cols-4 gap-2.5 sm:gap-3 w-full mt-6">
-          {gallery.map((photo: GalleryItem, idx: number) => (
-            <button
-              key={photo.id}
-              onClick={() => setCurrentIndex(idx)}
-              type="button"
-              aria-label={`Lihat foto ${idx + 1}`}
-              className={`relative aspect-[3/2] rounded-xl overflow-hidden border-2 transition-all p-0 ${
-                currentIndex === idx
-                  ? 'border-[#85664B] ring-2 ring-[#85664B]/20 scale-[1.03] opacity-100 shadow-sm'
-                  : 'border-transparent opacity-65 hover:opacity-90'
-              }`}
-            >
-              <img
-                src={photo.src || photo.url}
-                alt={photo.title}
-                className="w-full h-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Lightbox Modal */}
