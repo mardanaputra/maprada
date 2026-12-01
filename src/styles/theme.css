@@ -35,18 +35,20 @@ body {
 /* Constrained mobile view container for elegant presentation on both mobile and desktop */
 .invitation-wrapper {
   min-height: 100vh;
-  background-color: #E6DFD2;
+  background-color: #EAE3D9;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  padding: 0;
 }
 
 .invitation-container {
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
+  margin: 0 auto;
   min-height: 100vh;
-  background-color: #FAF8F5;
-  box-shadow: 0 0 50px rgba(78, 54, 34, 0.15);
+  background-color: #FDFBF7;
+  box-shadow: 0 10px 40px -10px rgba(78, 54, 34, 0.16), 0 0 25px rgba(0, 0, 0, 0.05);
   position: relative;
   display: flex;
   flex-direction: column;

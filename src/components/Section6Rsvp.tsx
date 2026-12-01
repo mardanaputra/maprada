@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Send, CheckCircle2 } from 'lucide-react';
+import { OrnamentDivider } from './OrnamentDivider';
 
 interface Section6RsvpProps {
   onAddGreeting: (name: string, message: string, attendanceChoice: string) => void;
@@ -51,7 +52,7 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
   return (
     <section
       id="section-6"
-      className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] border-t border-[#85664B]/10"
+      className="relative px-6 sm:px-8 py-12 bg-[#FDFBF7] text-[#3D2E24] border-t border-[#85664B]/10"
     >
       <div className="max-w-md mx-auto">
         {/* Title "Mohon Doa Restu" */}
@@ -59,14 +60,17 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
           <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] leading-tight">
             Mohon Doa Restu
           </h3>
+          {/* Botanical leaf ornament with balanced top-bottom margin */}
+          <OrnamentDivider className="my-4" />
         </div>
 
         {/* RSVP Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
+        <form onSubmit={handleSubmit}>
+          {/* Input: Nama */}
+          <div className="mb-5">
             <label
               htmlFor="guest-name"
-              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-1"
+              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium"
             >
               Masukan namamu
             </label>
@@ -77,14 +81,15 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nama Anda"
-              className="w-full bg-[#EFE8DC] border border-[#DFD6C9] rounded-lg px-3.5 py-2.5 font-serif-elegant text-xs sm:text-sm text-[#34261B] outline-none focus:border-[#85664B] transition-colors"
+              className="w-full bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 transition-all duration-200"
             />
           </div>
 
-          <div>
+          {/* Input: Pesan Ucapan */}
+          <div className="mb-5">
             <label
               htmlFor="guest-message"
-              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-1"
+              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium"
             >
               Berikan ucapanmu
             </label>
@@ -95,20 +100,20 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tuliskan ucapan doa dan restu untuk adik Baskara..."
-              className="w-full bg-[#EFE8DC] border border-[#DFD6C9] rounded-lg px-3.5 py-2.5 font-serif-elegant text-xs sm:text-sm text-[#34261B] outline-none focus:border-[#85664B] resize-y transition-colors"
+              className="w-full bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 resize-y transition-all duration-200"
             />
           </div>
 
           {/* Attendance Radio Options */}
-          <div className="pt-1">
-            <p className="font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-normal">
+          <div className="mb-5">
+            <p className="font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium">
               Kamu akan hadir?
             </p>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {(['Hadir', 'Tidak Hadir', 'Masih Ragu'] as const).map((opt) => (
                 <label
                   key={opt}
-                  className="flex items-center gap-2.5 cursor-pointer font-serif-elegant text-xs sm:text-sm text-[#3D2E24]"
+                  className="flex items-center gap-3 cursor-pointer font-serif-elegant text-xs sm:text-sm text-[#3D2E24] select-none"
                 >
                   <input
                     type="radio"
@@ -124,21 +129,21 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
             </div>
           </div>
 
-          {/* Submit Button */}
-          <div className="pt-3 text-center">
+          {/* Pill Submit Button */}
+          <div className="text-center mt-6 mb-10">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-8 rounded-full bg-[#85664B] text-[#FAF8F5] font-serif-elegant text-xs sm:text-sm font-medium shadow-md hover:bg-[#6E5038] active:scale-[0.98] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#85664B] text-[#FAF8F5] font-serif-elegant text-xs sm:text-sm font-medium shadow-md hover:bg-[#6E5038] hover:shadow-lg active:scale-[0.98] transition-all duration-300"
             >
-              <Send size={14} />
+              <Send size={15} />
               <span>{isSubmitting ? 'Mengirim...' : 'Kirim Ucapan'}</span>
             </button>
           </div>
 
           {/* Success Toast Notification */}
           {showSuccessToast && (
-            <div className="flex items-center justify-center gap-2 bg-[#EAE1D5] border border-[#85664B] rounded-lg p-3 text-[#533E2D] font-serif-elegant text-xs animate-fade-in mt-3">
+            <div className="flex items-center justify-center gap-2 bg-[#EAE1D5] border border-[#85664B] rounded-lg p-3 text-[#533E2D] font-serif-elegant text-xs animate-fade-in mb-6">
               <CheckCircle2 size={16} className="text-[#85664B]" />
               <span>Matur Suksma! Ucapan &amp; konfirmasi doa Anda telah tersimpan.</span>
             </div>

@@ -5,7 +5,7 @@ export const FooterSection: React.FC = () => {
   const { closing } = invitationData;
 
   return (
-    <footer className="relative px-6 pt-4 pb-12 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10">
+    <footer className="relative px-6 sm:px-8 pt-6 pb-12 bg-[#FDFBF7] text-[#3D2E24] text-center border-t border-[#85664B]/10">
       <div className="max-w-md mx-auto flex flex-col items-center">
         {/* Social Media Links */}
         <div className="flex items-center justify-center gap-3 mb-4">

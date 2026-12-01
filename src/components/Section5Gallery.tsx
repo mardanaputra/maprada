@@ -20,7 +20,7 @@ export const Section5Gallery: React.FC = () => {
   return (
     <section
       id="section-5"
-      className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-center border-t border-[#85664B]/10"
+      className="relative px-6 sm:px-8 py-12 sm:py-16 bg-[#FDFBF7] text-center border-t border-[#85664B]/10"
     >
       <div className="max-w-md mx-auto flex flex-col items-center">
         {/* Title "Photo Gallery" */}

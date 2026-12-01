@@ -6,7 +6,7 @@ export const Section4EventDetails: React.FC = () => {
   return (
     <section
       id="section-4"
-      className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
+      className="relative px-6 sm:px-8 py-12 sm:py-16 bg-[#FDFBF7] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
       <div className="max-w-md mx-auto flex flex-col items-center">
         {/* Section Heading */}
@@ -49,7 +49,7 @@ export const Section4EventDetails: React.FC = () => {
           href={invitationData.event.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 py-2.5 px-8 rounded-full bg-[#85664B] text-[#FAF8F5] font-serif-elegant text-xs sm:text-sm font-medium shadow-md hover:bg-[#6E5038] active:scale-[0.98] transition-all duration-300"
+          className="inline-flex items-center gap-2 py-3 px-8 rounded-full bg-[#85664B] text-[#FAF8F5] font-serif-elegant text-xs sm:text-sm font-medium shadow-md hover:bg-[#6E5038] hover:shadow-lg active:scale-[0.98] transition-all duration-300"
         >
           <MapPin size={15} />
           <span>Map Lokasi Acara</span>
