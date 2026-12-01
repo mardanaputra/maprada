@@ -9,157 +9,9 @@ export interface CoverHeroProps {
 }
 
 /**
- * Fine-line botanical rose & eucalyptus illustration for the top-left corner.
- * Supports external asset /ornament-top-left.svg if provided in /public.
- */
-const TopLeftBotanical: React.FC = () => {
-  const [useExternalSvg, setUseExternalSvg] = useState(false);
-
-  useEffect(() => {
-    fetch('/ornament-top-left.svg')
-      .then((res) => {
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('image/svg')) {
-          setUseExternalSvg(true);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  if (useExternalSvg) {
-    return (
-      <img
-        src="/ornament-top-left.svg"
-        alt=""
-        aria-hidden="true"
-        className="absolute top-2 left-2 w-32 sm:w-40 h-auto opacity-60 pointer-events-none select-none z-0"
-      />
-    );
-  }
-
-  return (
-    <svg
-      className="absolute top-2 left-2 w-32 sm:w-40 h-auto opacity-55 pointer-events-none select-none z-0 text-[#8C6D4F]"
-      viewBox="0 0 180 185"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Organic delicate curved stems */}
-      <path d="M18 16 C32 32, 42 46, 54 62" />
-      <path d="M62 56 C86 38, 114 26, 146 22" />
-      <path d="M52 84 C44 114, 34 140, 26 164" />
-      <path d="M88 38 C108 36, 124 44, 134 56" />
-
-      {/* Center fine-line botanical blossom */}
-      <path d="M58 58 C66 50, 74 56, 70 66 C66 74, 54 72, 54 63 C54 58, 57 56, 58 58 Z" />
-      <path d="M50 54 C56 40, 74 40, 80 54 C84 64, 76 78, 62 78 C48 78, 44 64, 50 54 Z" />
-      <path d="M40 52 C42 34, 68 28, 84 40 C98 50, 96 76, 78 86 C60 96, 36 86, 36 66 C36 58, 38 55, 40 52 Z" />
-      <path d="M30 48 C28 30, 48 18, 66 24" />
-      <path d="M92 48 C104 54, 106 72, 94 84" />
-      <path d="M42 90 C54 102, 74 100, 86 90" />
-
-      {/* Slender leaves & veins */}
-      <path d="M114 28 C124 14, 138 14, 146 22 C134 28, 122 30, 114 28 Z" />
-      <path d="M118 26 L138 22" strokeWidth="0.8" />
-
-      <path d="M98 38 C102 24, 116 18, 124 22 C118 32, 108 38, 98 38 Z" />
-      <path d="M102 35 L118 24" strokeWidth="0.8" />
-
-      <path d="M46 100 C30 106, 22 122, 24 134 C36 128, 46 114, 46 100 Z" />
-      <path d="M42 106 L28 128" strokeWidth="0.8" />
-
-      <path d="M40 124 C50 132, 50 148, 40 158 C34 148, 34 134, 40 124 Z" />
-      <path d="M40 130 L40 152" strokeWidth="0.8" />
-
-      {/* Delicate tiny buds */}
-      <circle cx="150" cy="20" r="2.2" />
-      <circle cx="137" cy="59" r="2" />
-      <circle cx="24" cy="168" r="2" />
-    </svg>
-  );
-};
-
-/**
- * Fine-line botanical leaf sprig illustration for the bottom-right corner.
- * Supports external asset /ornament-bottom-right.svg if provided in /public.
- */
-const BottomRightBotanical: React.FC = () => {
-  const [useExternalSvg, setUseExternalSvg] = useState(false);
-
-  useEffect(() => {
-    fetch('/ornament-bottom-right.svg')
-      .then((res) => {
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('image/svg')) {
-          setUseExternalSvg(true);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  if (useExternalSvg) {
-    return (
-      <img
-        src="/ornament-bottom-right.svg"
-        alt=""
-        aria-hidden="true"
-        className="absolute bottom-3 right-3 w-24 sm:w-32 h-auto opacity-60 pointer-events-none select-none z-0"
-      />
-    );
-  }
-
-  return (
-    <svg
-      className="absolute bottom-3 right-3 w-24 sm:w-32 h-auto opacity-55 pointer-events-none select-none z-0 text-[#8C6D4F]"
-      viewBox="0 0 150 175"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Organic upward-flowing main stem and secondary twig */}
-      <path d="M126 164 C118 134, 108 98, 104 54 C102 40, 104 28, 110 18" />
-      <path d="M114 118 C92 108, 72 90, 58 68" />
-      <path d="M106 82 C120 70, 130 58, 136 44" />
-
-      {/* Leaf 1 (Upper terminal) */}
-      <path d="M110 18 C118 28, 118 42, 106 50 C100 38, 102 26, 110 18 Z" />
-      <path d="M109 24 L107 46" strokeWidth="0.8" />
-
-      {/* Leaf 2 (Left mid-high) */}
-      <path d="M104 54 C88 46, 78 32, 82 20 C94 26, 102 40, 104 54 Z" />
-      <path d="M100 48 L86 26" strokeWidth="0.8" />
-
-      {/* Leaf 3 (Left branch main leaf) */}
-      <path d="M58 68 C46 78, 44 96, 56 108 C64 96, 66 80, 58 68 Z" />
-      <path d="M58 74 L56 102" strokeWidth="0.8" />
-
-      {/* Leaf 4 (Lower left sweeping leaf) */}
-      <path d="M96 112 C76 118, 66 134, 72 150 C86 142, 96 128, 96 112 Z" />
-      <path d="M92 118 L76 144" strokeWidth="0.8" />
-
-      {/* Leaf 5 (Right side accent leaf) */}
-      <path d="M116 104 C128 96, 136 82, 132 70 C120 78, 114 90, 116 104 Z" />
-      <path d="M118 98 L128 76" strokeWidth="0.8" />
-
-      {/* Tiny botanical buds */}
-      <circle cx="137" cy="40" r="2" />
-      <circle cx="55" cy="63" r="1.8" />
-    </svg>
-  );
-};
-
-/**
  * CoverHero Component:
  * Fullscreen cover page with double-ring floral/leaf portrait frame,
- * fine-line corner botanicals, dynamic greeting (?to=Guest+Name),
- * and the "Buka Undangan" action button.
+ * dynamic greeting (?to=Guest+Name), and the "Buka Undangan" action button.
  */
 export const CoverHero: React.FC<CoverHeroProps> = ({ onOpen, onOpenInvitation, isOpen = false }) => {
   const [guestName, setGuestName] = useState<string>('Kamu');
@@ -182,10 +34,6 @@ export const CoverHero: React.FC<CoverHeroProps> = ({ onOpen, onOpenInvitation, 
 
   return (
     <section className="relative min-h-dvh w-full box-border flex flex-col justify-between items-center text-center px-6 py-6 sm:py-8 bg-gradient-to-b from-[#FAF8F5] via-[#F6F1E9] to-[#EDE5D7] overflow-hidden">
-      {/* Top-Left & Bottom-Right Fine-Line Botanical Illustrations */}
-      <TopLeftBotanical />
-      <BottomRightBotanical />
-
       {/* Top Spacer */}
       <div className="w-full h-2 shrink-0" />
 

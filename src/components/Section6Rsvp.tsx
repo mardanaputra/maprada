@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Send, CheckCircle2 } from 'lucide-react';
-import { OrnamentDivider } from './OrnamentDivider';
 
 interface Section6RsvpProps {
   onAddGreeting: (name: string, message: string, attendanceChoice: string) => void;
@@ -60,8 +59,6 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
           <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] leading-tight">
             Mohon Doa Restu
           </h3>
-          {/* Botanical leaf ornament with balanced top-bottom margin */}
-          <OrnamentDivider className="my-4" />
         </div>
 
         {/* RSVP Form */}
