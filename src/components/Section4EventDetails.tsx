@@ -1,6 +1,5 @@
 import React from 'react';
 import { invitationData } from '../data/invitationData';
-import { OrnamentDivider } from './OrnamentDivider';
 import { MapPin } from 'lucide-react';
 
 export const Section4EventDetails: React.FC = () => {
@@ -10,9 +9,6 @@ export const Section4EventDetails: React.FC = () => {
       className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
       <div className="max-w-md mx-auto flex flex-col items-center">
-        {/* Leaf Divider */}
-        <OrnamentDivider className="mb-2 scale-90" />
-
         {/* Section Heading */}
         <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-5 leading-tight">
           Waktu &amp; Tempat

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { OrnamentDivider } from './OrnamentDivider';
 import confetti from 'canvas-confetti';
 import { Send, CheckCircle2 } from 'lucide-react';
 
@@ -57,10 +56,9 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
       <div className="max-w-md mx-auto">
         {/* Title "Mohon Doa Restu" */}
         <div className="text-center mb-6">
-          <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-1.5 leading-tight">
+          <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] leading-tight">
             Mohon Doa Restu
           </h3>
-          <OrnamentDivider className="mb-5 scale-90" />
         </div>
 
         {/* RSVP Form */}

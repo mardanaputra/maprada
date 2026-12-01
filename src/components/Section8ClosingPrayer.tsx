@@ -1,5 +1,4 @@
 import React from 'react';
-import { OrnamentDivider } from './OrnamentDivider';
 
 export const Section8ClosingPrayer: React.FC = () => {
   return (
@@ -8,9 +7,6 @@ export const Section8ClosingPrayer: React.FC = () => {
       className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
       <div className="max-w-md mx-auto flex flex-col items-center">
-        {/* Leaf Divider */}
-        <OrnamentDivider className="mb-4 scale-90" />
-
         {/* Appreciation Paragraph 1 */}
         <p className="font-serif-elegant italic text-xs sm:text-sm text-[#3D2E24] leading-relaxed mb-3 max-w-sm font-normal">
           Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/ Ibu/ Saudara/i berkenan hadir untuk memberikan doa restu.

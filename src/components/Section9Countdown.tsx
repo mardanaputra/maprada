@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { invitationData } from '../data/invitationData';
-import { OrnamentDivider } from './OrnamentDivider';
 
 interface TimeLeft {
   days: number;
@@ -48,9 +47,6 @@ export const Section9Countdown: React.FC = () => {
       className="relative px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
       <div className="max-w-md mx-auto flex flex-col items-center">
-        {/* Leaf Divider */}
-        <OrnamentDivider className="mb-2 scale-90" />
-
         {/* Heading: Menuju Acara */}
         <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-4 leading-snug">
           Menuju Acara

@@ -1,6 +1,5 @@
 import React from 'react';
 import { GuestbookEntry } from '../data/invitationData';
-import { OrnamentDivider } from './OrnamentDivider';
 
 interface Section7GuestbookProps {
   greetings: GuestbookEntry[];
@@ -15,10 +14,9 @@ export const Section7Guestbook: React.FC<Section7GuestbookProps> = ({ greetings 
       <div className="max-w-md mx-auto">
         {/* Ucapan Doa Header */}
         <div className="text-center mb-6">
-          <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-1.5 leading-tight">
+          <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] leading-tight">
             Ucapan Doa
           </h3>
-          <OrnamentDivider className="mb-6 scale-90" />
         </div>
 
         {/* List of Chat Bubbles */}

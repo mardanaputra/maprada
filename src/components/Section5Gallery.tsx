@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { invitationData, GalleryItem } from '../data/invitationData';
-import { OrnamentDivider } from './OrnamentDivider';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 export const Section5Gallery: React.FC = () => {
@@ -25,12 +24,9 @@ export const Section5Gallery: React.FC = () => {
     >
       <div className="max-w-md mx-auto flex flex-col items-center">
         {/* Title "Photo Gallery" */}
-        <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-1 leading-tight">
+        <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-6 leading-tight">
           Photo Gallery
         </h3>
-
-        {/* Botanical divider */}
-        <OrnamentDivider className="mb-5 scale-90" />
 
         {/* Clean Main Photo Card */}
         <div className="relative w-full rounded-2xl overflow-hidden shadow-md border border-[#85664B]/15 bg-[#F4EFEA] group">

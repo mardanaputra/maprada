@@ -1,6 +1,5 @@
 import React from 'react';
 import { invitationData } from '../data/invitationData';
-import { OrnamentDivider } from './OrnamentDivider';
 
 export const FooterSection: React.FC = () => {
   const { closing } = invitationData;
@@ -8,9 +7,6 @@ export const FooterSection: React.FC = () => {
   return (
     <footer className="relative px-6 pt-4 pb-12 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10">
       <div className="max-w-md mx-auto flex flex-col items-center">
-        {/* Botanical Divider */}
-        <OrnamentDivider className="mb-4 scale-75 opacity-70" />
-
         {/* Social Media Links */}
         <div className="flex items-center justify-center gap-3 mb-4">
           {/* Instagram */}

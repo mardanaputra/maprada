@@ -1,6 +1,5 @@
 import React from 'react';
 import { invitationData } from '../data/invitationData';
-import { OrnamentDivider } from './OrnamentDivider';
 
 export const BannerHeader: React.FC = () => {
   return (
@@ -17,12 +16,9 @@ export const BannerHeader: React.FC = () => {
         <h2 className="font-calligraphy text-4xl sm:text-5xl text-white drop-shadow-md mb-0.5 leading-snug">
           Tigang Sasih
         </h2>
-        <p className="font-serif-elegant text-xs sm:text-sm text-white/95 font-normal mb-1.5">
+        <p className="font-serif-elegant text-xs sm:text-sm text-white/95 font-normal">
           {invitationData.event.dateFormatted}
         </p>
-
-        {/* White Leaf Branch Divider */}
-        <OrnamentDivider color="#FFFFFF" className="my-0 opacity-90 scale-75" />
       </div>
     </div>
   );
