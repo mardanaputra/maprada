@@ -33,7 +33,7 @@ export const CoverHero: React.FC<CoverHeroProps> = ({ onOpen, onOpenInvitation, 
   if (isOpen) return null;
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between items-center text-center px-6 py-8 bg-[#FDFBF7] overflow-hidden">
+    <section className="relative min-h-screen w-full box-border flex flex-col justify-between items-center text-center px-6 py-8 bg-[#FAF8F5] overflow-hidden">
       {/* Top-Left Botanical Floral Line Art */}
       <svg
         className="absolute -top-4 -left-4 w-32 sm:w-40 h-auto opacity-35 pointer-events-none text-[#85664B]"

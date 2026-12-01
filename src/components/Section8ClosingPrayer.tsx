@@ -4,9 +4,9 @@ export const Section8ClosingPrayer: React.FC = () => {
   return (
     <section
       id="section-8"
-      className="relative px-6 sm:px-8 py-12 sm:py-16 bg-[#FDFBF7] text-[#3D2E24] text-center border-t border-[#85664B]/10"
+      className="relative w-full box-border px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
-      <div className="max-w-md mx-auto flex flex-col items-center">
+      <div className="w-full mx-auto flex flex-col items-center">
         {/* Appreciation Paragraph 1 */}
         <p className="font-serif-elegant italic text-xs sm:text-sm text-[#3D2E24] leading-relaxed mb-3 max-w-sm font-normal">
           Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/ Ibu/ Saudara/i berkenan hadir untuk memberikan doa restu.

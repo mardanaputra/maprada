@@ -4,11 +4,11 @@ export const Section3Sloka: React.FC = () => {
   return (
     <section
       id="section-3"
-      className="relative px-6 sm:px-8 py-12 sm:py-16 bg-[#FDFBF7] text-[#3D2E24] text-center border-t border-[#85664B]/10"
+      className="relative w-full box-border px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
-      <div className="max-w-md mx-auto flex flex-col items-center">
+      <div className="w-full mx-auto flex flex-col items-center">
         {/* Sacred Sloka Box */}
-        <div className="bg-[#F6F1EA] border border-[#E5DACD] rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div className="w-full box-border bg-[#F6F1EA] border border-[#E5DACD] rounded-2xl p-5 sm:p-6 shadow-sm">
           <blockquote className="font-serif-elegant italic text-xs sm:text-sm text-[#3D2E24] leading-relaxed mb-2 font-normal">
             &ldquo;Bhadraṁ karṇebhiḥ śṛṇuyāma devāḥ, bhadraṁ paśyemākṣabhir yajatrāḥ, sthirair aṅgais tuṣṭuvāṁsas tanūbhiḥ, vyaśema devahitaṁ yad āyuḥ.&rdquo;
           </blockquote>

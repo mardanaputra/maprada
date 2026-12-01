@@ -44,9 +44,9 @@ export const Section9Countdown: React.FC = () => {
   return (
     <section
       id="section-9"
-      className="relative px-6 sm:px-8 py-12 sm:py-16 bg-[#FDFBF7] text-[#3D2E24] text-center border-t border-[#85664B]/10"
+      className="relative w-full box-border px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
-      <div className="max-w-md mx-auto flex flex-col items-center">
+      <div className="w-full mx-auto flex flex-col items-center">
         {/* Heading: Menuju Acara */}
         <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] mb-4 leading-snug">
           Menuju Acara

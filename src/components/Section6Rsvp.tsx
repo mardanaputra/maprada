@@ -52,9 +52,9 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
   return (
     <section
       id="section-6"
-      className="relative px-6 sm:px-8 py-12 bg-[#FDFBF7] text-[#3D2E24] border-t border-[#85664B]/10"
+      className="relative w-full box-border px-6 py-12 bg-[#FAF8F5] text-[#3D2E24] border-t border-[#85664B]/10"
     >
-      <div className="max-w-md mx-auto">
+      <div className="w-full box-border">
         {/* Title "Mohon Doa Restu" */}
         <div className="text-center mb-6">
           <h3 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] leading-tight">
@@ -65,12 +65,12 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
         </div>
 
         {/* RSVP Form */}
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="w-full box-border">
           {/* Input: Nama */}
-          <div className="mb-5">
+          <div className="w-full mb-5">
             <label
               htmlFor="guest-name"
-              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium"
+              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium text-left"
             >
               Masukan namamu
             </label>
@@ -81,15 +81,15 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nama Anda"
-              className="w-full bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 transition-all duration-200"
+              className="w-full box-border bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 transition-all duration-200"
             />
           </div>
 
           {/* Input: Pesan Ucapan */}
-          <div className="mb-5">
+          <div className="w-full mb-5">
             <label
               htmlFor="guest-message"
-              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium"
+              className="block font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium text-left"
             >
               Berikan ucapanmu
             </label>
@@ -100,12 +100,12 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tuliskan ucapan doa dan restu untuk adik Baskara..."
-              className="w-full bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 resize-y transition-all duration-200"
+              className="w-full box-border bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 resize-y transition-all duration-200"
             />
           </div>
 
           {/* Attendance Radio Options */}
-          <div className="mb-5">
+          <div className="w-full mb-5 text-left">
             <p className="font-serif-elegant text-xs sm:text-sm text-[#3D2E24] mb-2 font-medium">
               Kamu akan hadir?
             </p>
@@ -129,22 +129,20 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
             </div>
           </div>
 
-          {/* Pill Submit Button */}
-          <div className="text-center mt-6 mb-10">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#85664B] text-[#FAF8F5] font-serif-elegant text-xs sm:text-sm font-medium shadow-md hover:bg-[#6E5038] hover:shadow-lg active:scale-[0.98] transition-all duration-300"
-            >
-              <Send size={15} />
-              <span>{isSubmitting ? 'Mengirim...' : 'Kirim Ucapan'}</span>
-            </button>
-          </div>
+          {/* Pill Submit Button - centered with mx-auto and w-fit */}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-fit mx-auto mt-6 mb-10 flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#85664B] text-[#FAF8F5] font-serif-elegant text-xs sm:text-sm font-medium shadow-md hover:bg-[#6E5038] hover:shadow-lg active:scale-[0.98] transition-all duration-300 box-border"
+          >
+            <Send size={15} />
+            <span>{isSubmitting ? 'Mengirim...' : 'Kirim Ucapan'}</span>
+          </button>
 
           {/* Success Toast Notification */}
           {showSuccessToast && (
-            <div className="flex items-center justify-center gap-2 bg-[#EAE1D5] border border-[#85664B] rounded-lg p-3 text-[#533E2D] font-serif-elegant text-xs animate-fade-in mb-6">
-              <CheckCircle2 size={16} className="text-[#85664B]" />
+            <div className="w-full box-border flex items-center justify-center gap-2 bg-[#EAE1D5] border border-[#85664B] rounded-lg px-4 py-3 text-[#533E2D] font-serif-elegant text-xs animate-fade-in mb-6">
+              <CheckCircle2 size={16} className="text-[#85664B] shrink-0" />
               <span>Matur Suksma! Ucapan &amp; konfirmasi doa Anda telah tersimpan.</span>
             </div>
           )}

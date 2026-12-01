@@ -34,13 +34,13 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="invitation-wrapper">
-      <main className="invitation-container">
+    <div className="min-h-screen w-full bg-[#FAF8F5]">
+      <main className="max-w-[480px] mx-auto w-full overflow-x-hidden min-h-screen bg-[#FAF8F5] shadow-[0_0_30px_rgba(78,54,34,0.06)] relative flex flex-col">
         {/* Fullscreen Cover Hero (Animates/disappears once opened) */}
         {!isOpened ? (
           <CoverHero onOpen={handleOpenInvitation} onOpenInvitation={handleOpenInvitation} isOpen={isOpened} />
         ) : (
-          <div className="fade-in">
+          <div className="fade-in w-full">
             {/* Top Photo Banner */}
             <BannerHeader />
 
