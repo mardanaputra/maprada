@@ -135,8 +135,8 @@ export const CoverHero: React.FC<CoverHeroProps> = ({ onOpen, onOpenInvitation, 
       </div>
 
       {/* Footer Branding */}
-      <footer className="relative z-10 text-[10px] font-serif-elegant text-[#85664B]/80 pb-1">
-        undangandigitalbali.com
+      <footer className="relative z-10 text-[10px] font-serif-elegant text-[#85664B]/80 pb-1 tracking-wide">
+        mapradainvitation
       </footer>
     </section>
   );

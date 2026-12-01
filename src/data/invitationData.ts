@@ -261,8 +261,8 @@ export const invitationData: InvitationData = {
     salamClosing: 'Om Shanti Shanti Shanti Om',
     familySignature: 'Keluarga Besar Komang Wahyu Ari Suputra',
     maturSuksma: 'Matur Suksma',
-    credits: 'Undangan Digital Bali',
-    creditsUrl: 'https://undangandigitalbali.com',
+    credits: 'mapradainvitation',
+    creditsUrl: 'https://mapradainvitation.com',
     socialLinks: {
       instagram: 'https://instagram.com',
       facebook: 'https://facebook.com',

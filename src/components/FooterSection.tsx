@@ -63,19 +63,9 @@ export const FooterSection: React.FC = () => {
         </div>
 
         {/* Brand Credit */}
-        <p className="font-serif-elegant text-xs text-[#3D2E24] font-medium">
+        <p className="font-serif-elegant text-xs text-[#3D2E24] font-medium tracking-wide">
           {closing.credits}
         </p>
-
-        {/* Web domain link */}
-        <a
-          href={closing.creditsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block mt-2.5 text-[11px] font-serif-elegant text-[#85664B] border border-[#85664B]/40 rounded-full px-4 py-1 bg-[#FAF8F5] hover:bg-[#85664B] hover:text-white transition-colors"
-        >
-          undangandigitalbali.com
-        </a>
       </div>
     </footer>
   );
