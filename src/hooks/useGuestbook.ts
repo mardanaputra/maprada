@@ -1,28 +1,38 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { invitationData, GuestbookEntry } from '../data/invitationData';
 
-const STORAGE_KEY = 'balinese_invitation_greetings_gavin_v1';
+const USER_GREETINGS_STORAGE_KEY = 'balinese_invitation_user_greetings_v1';
 
+/**
+ * Manages guestbook entries:
+ * - Only newly submitted user greetings are persisted in localStorage.
+ * - Initial greetings from invitationData are merged live so edits in invitationData.ts always reflect immediately.
+ */
 export const useGuestbook = () => {
-  const [greetings, setGreetings] = useState<GuestbookEntry[]>(() => {
+  const [userGreetings, setUserGreetings] = useState<GuestbookEntry[]>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(USER_GREETINGS_STORAGE_KEY);
       if (saved) {
         return JSON.parse(saved);
       }
     } catch (e) {
-      console.warn('Could not read greetings from localStorage', e);
+      console.warn('Could not read user greetings from localStorage', e);
     }
-    return invitationData.initialGreetings || invitationData.initialWishes;
+    return [];
   });
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(greetings));
+      localStorage.setItem(USER_GREETINGS_STORAGE_KEY, JSON.stringify(userGreetings));
     } catch (e) {
-      console.warn('Could not save greetings to localStorage', e);
+      console.warn('Could not save user greetings to localStorage', e);
     }
-  }, [greetings]);
+  }, [userGreetings]);
+
+  const greetings = useMemo(() => {
+    const initial = invitationData.initialGreetings || invitationData.initialWishes;
+    return [...userGreetings, ...initial];
+  }, [userGreetings]);
 
   const addGreeting = (name: string, message: string, attendanceChoice: string) => {
     const formattedAttendance =
@@ -40,7 +50,7 @@ export const useGuestbook = () => {
       timestamp: 'Baru saja',
     };
 
-    setGreetings((prev) => [newEntry, ...prev]);
+    setUserGreetings((prev) => [newEntry, ...prev]);
   };
 
   return { greetings, addGreeting };
