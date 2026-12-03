@@ -129,6 +129,38 @@ const galleryData: GalleryItem[] = [
     title: 'Momen Bahagia Adik Gavin',
     caption: 'Nuansa tradisional Bali yang hangat dan penuh doa',
   },
+  {
+    id: 'g3',
+    src: '/images/gavin_gallery_3.jpg',
+    url: '/images/gavin_gallery_3.jpg',
+    alt: 'Potret I Putu Gavin Rarendra Devanka berbusana payas Bali',
+    title: 'Busana Payas Adik Gavin',
+    caption: 'Tampak gagah dengan udeng dan saput songket Bali',
+  },
+  {
+    id: 'g4',
+    src: '/images/gavin_gallery_4.jpg',
+    url: '/images/gavin_gallery_4.jpg',
+    alt: 'Adik Gavin dalam tradisi mebayuh dengan guwungan dan ayam',
+    title: 'Tradisi Adat Bali Gavin',
+    caption: 'Dikelilingi ornamen guwungan bambu dan tedung keemasan',
+  },
+  {
+    id: 'g5',
+    src: '/images/gavin_gallery_5.jpg',
+    url: '/images/gavin_gallery_5.jpg',
+    alt: 'Ekspresi ceria I Putu Gavin Rarendra Devanka',
+    title: 'Ekspresi Ceria Adik Gavin',
+    caption: 'Senyum dan keceriaan dalam balutan kain tradisional',
+  },
+  {
+    id: 'g6',
+    src: '/images/gavin_gallery_6.jpg',
+    url: '/images/gavin_gallery_6.jpg',
+    alt: 'Potret teduh I Putu Gavin Rarendra Devanka',
+    title: 'Potret Teduh Adik Gavin',
+    caption: 'Menyambut doa restu pada upacara Tigang Sasih',
+  },
 ];
 
 const wishesData: GuestbookEntry[] = [
