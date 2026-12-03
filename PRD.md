@@ -13,9 +13,9 @@ Aplikasi web undangan digital interaktif bernuansa adat Bali (*Upacara Manusa Ya
   - Ayah: **Komang Wahyu Ari Suputra**
   - Ibu: **Kadek Erina Satyani**
 - **Waktu Acara**: **Rabu, 30 Desember 2026**, Pukul 14.00 WITA - Selesai
-- **Lokasi Acara**: **Br. Dinas Segara, Desa Giri Emas, Kecamatan Sawan, Buleleng**
+- **Lokasi Acara**: **⁠Link. Cenggiling**
 - **Target Countdown**: `2026-12-30T14:00:00+08:00`
-- **Tautan Google Maps**: Langsung terintegrasi ke Br. Dinas Segara, Desa Giri Emas, Sawan, Buleleng.
+- **Tautan Google Maps**: Langsung terintegrasi ke Link. Cenggiling
 
 ---
 

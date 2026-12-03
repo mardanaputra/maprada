@@ -148,7 +148,7 @@ const wishesData: GuestbookEntry[] = [
   },
   {
     id: '3',
-    name: 'Kadek Ayu Lestari',
+    name: 'Kadek Ayu',
     attendance: 'Saya akan hadir',
     message: 'Selamat 3 bulanan untuk dek Gavin yang ganteng. Semoga tumbuh sehat, pintar, dan berbakti kepada orang tua.',
     timestamp: '3 jam yang lalu',
@@ -180,7 +180,7 @@ export const invitationData: InvitationData = {
     dateFull: 'Senin, 14 Desember 2026',
     time: '09.00 WITA - Selesai',
     venueName: 'Rumah Kediaman',
-    venueAddress: 'Br. Dinas Segara, Desa Giri Emas, Kecamatan Sawan, Buleleng',
+    venueAddress: '⁠Link. Cenggiling',
     mapsUrl: 'https://maps.app.goo.gl/CyedZccaExTjTVBCA?g_st=iw',
     targetIsoDate: '2026-12-14T09:00:00+08:00',
   },
@@ -192,7 +192,7 @@ export const invitationData: InvitationData = {
     dateOnly: '14 Desember 2026',
     time: '09.00 WITA - Selesai',
     targetDateTime: '2026-12-14T09:00:00+08:00',
-    address: 'Br. Dinas Segara, Desa Giri Emas, Kecamatan Sawan, Buleleng',
+    address: '⁠Link. Cenggiling',
     mapsUrl: 'https://maps.app.goo.gl/CyedZccaExTjTVBCA?g_st=iw',
   },
 
