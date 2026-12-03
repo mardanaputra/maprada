@@ -105,7 +105,7 @@ export const CoverHero: React.FC<CoverHeroProps> = ({ onOpen, onOpenInvitation, 
           {invitationData.ceremony.title}
         </h2>
 
-        {/* Nickname "Baskara" */}
+        {/* Child Nickname */}
         <h1 className="font-calligraphy text-4xl sm:text-5xl text-[#85664B] my-0.5 leading-tight">
           {invitationData.child.nickname}
         </h1>

@@ -1,20 +1,23 @@
 import React from 'react';
+import { invitationData } from '../data/invitationData';
 
 export const Section2Profile: React.FC = () => {
+  const { child } = invitationData;
+
   return (
     <section
       id="section-2"
       className="relative w-full box-border px-6 py-12 sm:py-16 bg-[#FAF8F5] text-[#3D2E24] text-center border-t border-[#85664B]/10"
     >
       <div className="w-full mx-auto flex flex-col items-center">
-        {/* Child Full Name - Disproportionately large font reduced to fit cleanly and full */}
+        {/* Child Full Name */}
         <h4 className="font-calligraphy text-2xl sm:text-3xl text-[#85664B] font-normal mb-1 leading-snug px-2">
-          I Putu Baskara Yudha Mahendra
+          {child.fullName}
         </h4>
 
         {/* Tanggal Lahir */}
         <p className="font-serif-elegant italic text-xs text-[#85664B] font-normal mb-4">
-          Lahir: Rabu, 16 September 2026
+          Lahir: {child.birthDateFormatted}
         </p>
 
         {/* Parents Intro */}
@@ -24,7 +27,7 @@ export const Section2Profile: React.FC = () => {
 
         {/* Father */}
         <p className="font-serif-elegant text-sm sm:text-base font-semibold text-[#3D2E24] mb-0.5">
-          Komang Wahyu Ari Suputra
+          {child.parents.father}
         </p>
 
         {/* Ampersand */}
@@ -32,7 +35,7 @@ export const Section2Profile: React.FC = () => {
 
         {/* Mother */}
         <p className="font-serif-elegant text-sm sm:text-base font-semibold text-[#3D2E24]">
-          Kadek Erina Satyani
+          {child.parents.mother}
         </p>
       </div>
     </section>

@@ -1,6 +1,9 @@
 import React from 'react';
+import { invitationData } from '../data/invitationData';
 
 export const Section8ClosingPrayer: React.FC = () => {
+  const { closing } = invitationData;
+
   return (
     <section
       id="section-8"
@@ -9,17 +12,17 @@ export const Section8ClosingPrayer: React.FC = () => {
       <div className="w-full mx-auto flex flex-col items-center">
         {/* Appreciation Paragraph 1 */}
         <p className="font-serif-elegant italic text-xs sm:text-sm text-[#3D2E24] leading-relaxed mb-3 max-w-sm font-normal">
-          Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/ Ibu/ Saudara/i berkenan hadir untuk memberikan doa restu.
+          {closing.appreciationText}
         </p>
 
         {/* Appreciation Paragraph 2 */}
         <p className="font-serif-elegant italic text-xs sm:text-sm text-[#3D2E24] leading-relaxed mb-6 font-normal">
-          Atas kehadiran dan doa restunya kami ucapkan terimakasih.
+          {closing.thankYouText}.
         </p>
 
         {/* Om Shanti */}
         <h4 className="font-calligraphy text-3xl sm:text-4xl text-[#85664B] my-2 leading-tight">
-          Om Shanti Shanti Shanti Om
+          {closing.salamClosing}
         </h4>
 
         {/* Kami yang berbahagia */}
@@ -29,7 +32,7 @@ export const Section8ClosingPrayer: React.FC = () => {
 
         {/* Keluarga Besar */}
         <p className="font-serif-elegant italic text-sm sm:text-base font-semibold text-[#3D2E24]">
-          Keluarga Besar Komang Wahyu Ari Suputra
+          {closing.familySignature}
         </p>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { invitationData, GuestbookEntry } from '../data/invitationData';
 
-const STORAGE_KEY = 'balinese_invitation_greetings_v4';
+const STORAGE_KEY = 'balinese_invitation_greetings_gavin_v1';
 
 export const useGuestbook = () => {
   const [greetings, setGreetings] = useState<GuestbookEntry[]>(() => {

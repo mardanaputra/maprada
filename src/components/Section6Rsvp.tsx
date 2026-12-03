@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Send, CheckCircle2 } from 'lucide-react';
+import { invitationData } from '../data/invitationData';
 
 interface Section6RsvpProps {
   onAddGreeting: (name: string, message: string, attendanceChoice: string) => void;
@@ -96,7 +97,7 @@ export const Section6Rsvp: React.FC<Section6RsvpProps> = ({ onAddGreeting }) => 
               rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tuliskan ucapan doa dan restu untuk adik Baskara..."
+              placeholder={`Tuliskan ucapan doa dan restu untuk adik ${invitationData.child.nickname}...`}
               className="w-full box-border bg-[#F4EFEA] border border-[#E5DACD] rounded-lg px-4 py-3 font-serif-elegant text-xs sm:text-sm text-[#34261B] placeholder-[#8C7A6B]/70 outline-none focus:border-[#85664B] focus:ring-1 focus:ring-[#85664B]/30 resize-y transition-all duration-200"
             />
           </div>
