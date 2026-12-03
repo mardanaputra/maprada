@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { invitationData, GalleryItem } from '../data/invitationData';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { invitationData } from '../data/invitationData';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 export const Section5Gallery: React.FC = () => {
@@ -14,6 +15,34 @@ export const Section5Gallery: React.FC = () => {
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev === gallery.length - 1 ? 0 : prev + 1));
   };
+
+  // Lock page scrolling and listen for Escape key when full photo popup is open
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (e.key === 'ArrowLeft') {
+        setCurrentIndex((prev) => (prev === 0 ? gallery.length - 1 : prev - 1));
+      } else if (e.key === 'ArrowRight') {
+        setCurrentIndex((prev) => (prev === gallery.length - 1 ? 0 : prev + 1));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lightboxOpen, gallery.length]);
 
   const activePhoto = gallery[currentIndex] || gallery[0];
 
@@ -80,34 +109,62 @@ export const Section5Gallery: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/90 flex flex-col justify-center items-center p-4 backdrop-blur-sm animate-fade-in"
-          onClick={() => setLightboxOpen(false)}
-        >
-          <button
-            onClick={() => setLightboxOpen(false)}
-            aria-label="Tutup"
-            className="absolute top-4 right-4 text-white/90 hover:text-white p-2 rounded-full bg-black/40 hover:bg-black/60 transition-colors z-10"
-          >
-            <X size={24} />
-          </button>
-
+      {/* True Viewport Popup Modal via Portal (non-scrollable) */}
+      {lightboxOpen &&
+        createPortal(
           <div
-            className="relative max-w-lg w-full max-h-[85vh] flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Tampilan Foto Penuh"
+            className="fixed inset-0 z-[9999] w-screen h-dvh overflow-hidden overscroll-none bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 touch-none"
+            onClick={() => setLightboxOpen(false)}
           >
-            <img
-              src={activePhoto.src || activePhoto.url}
-              alt={activePhoto.title}
-              className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
-            />
-          </div>
-        </div>
-      )}
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Tutup"
+              className="fixed top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center border border-white/20 shadow-lg transition-colors"
+            >
+              <X size={20} />
+            </button>
+
+            {/* Centered Pop-in Image Container */}
+            <div
+              className="pop-in relative max-w-lg w-full flex items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={activePhoto.src || activePhoto.url}
+                alt={activePhoto.title}
+                className="max-w-full max-h-[82dvh] w-auto h-auto object-contain rounded-xl shadow-2xl select-none"
+              />
+
+              {/* Popup Navigation Arrows */}
+              {gallery.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="Foto Sebelumnya"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center border border-white/15 transition-colors"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="Foto Selanjutnya"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center border border-white/15 transition-colors"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

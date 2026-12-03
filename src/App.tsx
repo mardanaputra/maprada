@@ -73,11 +73,11 @@ export const App: React.FC = () => {
 
             {/* Footer: Social Icons & Credits */}
             <FooterSection />
-
-            {/* Floating Music Toggle Button */}
-            <MusicToggleButton />
           </div>
         )}
+
+        {/* Floating Music Toggle Button */}
+        {isOpened && <MusicToggleButton />}
       </main>
     </div>
   );
