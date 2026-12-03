@@ -115,35 +115,19 @@ export interface InvitationData {
 const galleryData: GalleryItem[] = [
   {
     id: 'g1',
-    src: '/images/baskara_gallery_1.jpg',
-    url: '/images/baskara_gallery_1.jpg',
-    alt: 'I Putu Gavin Rarendra Devanka berbusana adat Bali',
+    src: '/images/gavin_gallery_1.jpg',
+    url: '/images/gavin_gallery_1.jpg',
+    alt: 'I Putu Gavin Rarendra Devanka berbusana adat Bali lengkap',
     title: 'Upacara Tigang Sasih Gavin',
-    caption: 'Tedung agung, wayang, kendang & barong Bali',
+    caption: 'Berbusana adat Bali dengan tedung agung, wayang & barong',
   },
   {
     id: 'g2',
-    src: '/images/baskara_gallery_2.jpg',
-    url: '/images/baskara_gallery_2.jpg',
-    alt: 'Gavin dengan pose tangan sembah menyambut doa',
-    title: 'Sembah Doa & Kasih Sayang',
-    caption: 'Penuh ketenangan dan karahayuan',
-  },
-  {
-    id: 'g3',
-    src: '/images/baskara_gallery_3.jpg',
-    url: '/images/baskara_gallery_3.jpg',
-    alt: 'Senyuman teduh I Putu Gavin Rarendra Devanka',
-    title: 'Senyuman Teduh Gavin',
-    caption: 'Momen berharga dalam upacara adat Bali',
-  },
-  {
-    id: 'g4',
-    src: '/images/baskara_gallery_4.jpg',
-    url: '/images/baskara_gallery_4.jpg',
-    alt: 'Potret tegak manis Gavin dengan udeng Bali',
-    title: 'Potret Manis Gavin',
-    caption: 'Berbusana kamen, saput songket & udeng keemasan',
+    src: '/images/gavin_gallery_2.jpg',
+    url: '/images/gavin_gallery_2.jpg',
+    alt: 'I Putu Gavin Rarendra Devanka memegang seruling tradisional',
+    title: 'Momen Bahagia Adik Gavin',
+    caption: 'Nuansa tradisional Bali yang hangat dan penuh doa',
   },
 ];
 
@@ -178,8 +162,8 @@ export const invitationData: InvitationData = {
     gender: 'Laki-laki',
     birthDate: '31 Agustus 2026',
     birthDateFormatted: 'Senin, 31 Agustus 2026',
-    profilePhoto: '/images/baskara_portrait.jpg',
-    heroPhoto: '/images/baskara_full.jpg',
+    profilePhoto: '/images/gavin_portrait.jpg',
+    heroPhoto: '/images/gavin_gallery_1.jpg',
     ceremonyName: 'Upacara Manusa Yadnya Tigang Sasih (3 Bulanan)',
     parents: {
       father: 'I Wayan Agus Adi Ariama',
@@ -267,8 +251,8 @@ export const invitationData: InvitationData = {
   gallery: galleryData,
 
   media: {
-    coverPhoto: '/images/baskara_portrait.jpg',
-    introPhoto: '/images/baskara_full.jpg',
+    coverPhoto: '/images/gavin_portrait.jpg',
+    introPhoto: '/images/gavin_gallery_1.jpg',
     gallery: galleryData,
     audioUrl: '/audio/palawara-backsound.mp3',
     audioTitle: 'Palawara - Ceremoni Bali Lounge',
