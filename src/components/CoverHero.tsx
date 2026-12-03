@@ -21,7 +21,9 @@ export const CoverHero: React.FC<CoverHeroProps> = ({ onOpen, onOpenInvitation, 
     const params = new URLSearchParams(window.location.search);
     const rawTo = params.get('to') || params.get('nama') || params.get('untuk') || params.get('u');
     if (rawTo && rawTo.trim().length > 0) {
-      setGuestName(rawTo.trim());
+      const cleanName = rawTo.trim();
+      setGuestName(cleanName);
+      document.title = `Kepada ${cleanName} • Undangan Tigang Sasih ${invitationData.child.nickname}`;
     }
   }, []);
 
